@@ -1,22 +1,23 @@
-# infrastructure/argocd/ingress.yaml
+# Save as argocd-ingress.yaml
 apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
-  name: argocd
+  name: argocd-server
   namespace: argocd
+  annotations:
+    traefik.ingress.kubernetes.io/router.tls: "true"
 spec:
   rules:
-    - host: argocd.zb-kw.duckdns.org
-      http:
-        paths:
-          - path: /
-            pathType: Prefix
-            backend:
-              service:
-                name: argocd-server
-                port:
-                  number: 80   # poort 80 = HTTP-backend
+  - host: argocd.zb.lan
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: argocd-server
+            port:
+              name: http
   tls:
-    - hosts:
-        - argocd.zb-kw.duckdns.org
-      secretName: zb-kw-wildcard-tls
+  - hosts:
+    - argocd.zb.lam
