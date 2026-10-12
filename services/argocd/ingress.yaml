@@ -1,0 +1,22 @@
+# infrastructure/argocd/ingress.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: argocd
+  namespace: argocd
+spec:
+  rules:
+    - host: argocd.zb-kw.duckdns.org
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: argocd-server
+                port:
+                  number: 80   # poort 80 = HTTP-backend
+  tls:
+    - hosts:
+        - argocd.zb-kw.duckdns.org
+      secretName: zb-kw-wildcard-tls
