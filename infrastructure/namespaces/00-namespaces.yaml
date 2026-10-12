@@ -1,0 +1,25 @@
+# infrastructure/namespaces/00-namespaces.yaml
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: networking    # adguard, traefik-config
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: auth
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: dashboards
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: ci
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
