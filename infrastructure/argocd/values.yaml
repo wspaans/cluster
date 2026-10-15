@@ -1,0 +1,6 @@
+# infrastructure/argocd/values.yaml of patch
+spec:
+  template:
+    spec:
+      nodeSelector:
+        node-type: 8100t
