@@ -2,7 +2,7 @@ apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
   name: adguard
-  namespace: adguard
+  namespace: argocd
 spec:
   project: default
   source:
@@ -11,6 +11,5 @@ spec:
     path: services/adguard
   destination:
     server: https://kubernetes.default.svc
-    namespace: adguard
   syncPolicy:
     automated: {prune: true, selfHeal: true}
