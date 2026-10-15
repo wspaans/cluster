@@ -11,6 +11,6 @@ spec:
     path: services/adguard
   destination:
     server: https://kubernetes.default.svc
-    # namespace: adguard
+    namespace: adguard
   syncPolicy:
     automated: {prune: true, selfHeal: true}
