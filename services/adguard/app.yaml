@@ -31,12 +31,7 @@ spec:
       containers:
       - name: adguard
         image: adguard/adguardhome:v0.107.79   # pin de tag! (Renovate houdt ze bij)
-        env:
-        - name: AGH_CONFIG
-          valueFrom:
-            configMapKeyRef:
-              name: adguard-config
-              key: AdGuardHome.yaml
+        args: ["-c", "/opt/adguardhome/work/AdGuardHome.yaml", "-w", "/opt/adguardhome/work"]
         ports:
         - containerPort: 53 #dns
           name: dns
@@ -98,7 +93,7 @@ spec:
       - path: /
         pathType: Prefix
         backend:
-          service: {name: adguard, port: {number: 80}}
+          service: {name: adguard-service, port: {number: 80}}
   tls:
   - hosts: [adguard-cluster.zb-kw.duckdns.org]
     secretName: zb-kw-wildcard-tls
