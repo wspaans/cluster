@@ -5,7 +5,7 @@ metadata:
   namespace: authentik
 spec:
   storageClassName: nfs-client        # NFS vanaf Proxmox — Bijlage A
-  accessModes: [ReadWriteOnce]
+  accessModes: [ReadWriteMany]
   resources:
     requests:
       storage: 5Gi
@@ -113,7 +113,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: authentik-server
-  namespase: authentik
+  namespace: authentik
 spec:
   selector: {app: authentik-server}
   ports:

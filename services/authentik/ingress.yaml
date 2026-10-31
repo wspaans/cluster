@@ -9,7 +9,7 @@ metadata:
 spec:
   ingressClassName: traefik
   rules:
-  - host:
+  - host: auth.zb-kw.duckdns.org
     paths:
     - path: /
       pathType: Prefix
