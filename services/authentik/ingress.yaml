@@ -1,0 +1,24 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: authentik
+  namespace: authentik
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  rules:
+  - host:
+    paths:
+    - path: /
+      pathType: Prefix
+      backend:
+        service:
+          name: authentik-server
+          port:
+            number: 9000
+  tls:
+  - hosts:
+    - auth.zb-kw.duckdns.org
+    secretName: zb-kw-wildcard-tls

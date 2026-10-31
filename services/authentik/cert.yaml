@@ -1,0 +1,9 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: zb-kw-wildcard
+  namespace: authentik
+spec:
+  secretName: zb-kw-wildcard-tls
+  dnsNames: ["auth.zb-kw.duckdns.org"]
+  issuerRef: {name: duckdns, kind: ClusterIssuer}
