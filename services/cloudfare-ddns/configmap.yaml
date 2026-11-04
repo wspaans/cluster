@@ -1,0 +1,10 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cloudflare-ddns-config
+  namespace: cloudflare-ddns
+data:
+  # Comma-separated list of domains to update
+  # Format: subdomain.domain.tld,subdomain2.domain.tld
+  DOMAINS: "*.labzand.com"
+  ZONE_ID: "6093605ad5a8db13e9c9d9faad240ca6"
