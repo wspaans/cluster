@@ -1,0 +1,11 @@
+# Redirect plain HTTP (entrypoint web) naar HTTPS.
+# Op websecure is het scheme al https, dus daar doet deze middleware niets.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  namespace: external
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
