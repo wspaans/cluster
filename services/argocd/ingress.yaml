@@ -5,7 +5,7 @@ metadata:
   namespace: argocd
 spec:
   rules:
-  - host: argocd.zb-kw.duckdns.org
+  - host: argocd.labzand.com
     http:
       paths:
       - path: /
@@ -16,5 +16,5 @@ spec:
             port:
               number: 80        # poort 80 van de svc = HTTP-backend
   tls:
-  - hosts: [argocd.zb-kw.duckdns.org]
-    secretName: zb-kw-wildcard-tls
+  - hosts: [argocd.labzand.com]
+    secretName: labzand-wildcard-tls

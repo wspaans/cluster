@@ -1,9 +1,13 @@
+# Wildcard-certificaat voor *.labzand.com via Cloudflare DNS-01.
+# Vervangt de oude duckdns-cert (zb-kw-wildcard-tls).
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: zb-kw-wildcard
+  name: labzand-wildcard
   namespace: authentik
 spec:
-  secretName: zb-kw-wildcard-tls
-  dnsNames: ["auth.zb-kw.duckdns.org"]
-  issuerRef: {name: duckdns, kind: ClusterIssuer}
+  secretName: labzand-wildcard-tls
+  dnsNames: ["*.labzand.com"]
+  issuerRef:
+    name: cloudflare-dns
+    kind: ClusterIssuer
