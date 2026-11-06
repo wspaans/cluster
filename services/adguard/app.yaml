@@ -87,7 +87,7 @@ metadata:
   namespace: adguard
 spec:
   rules:
-  - host: adguard-cluster.zb-kw.duckdns.org
+  - host: adguard.labzand.com
     http:
       paths:
       - path: /
@@ -95,5 +95,5 @@ spec:
         backend:
           service: {name: adguard-service, port: {number: 80}}
   tls:
-  - hosts: [adguard-cluster.zb-kw.duckdns.org]
-    secretName: zb-kw-wildcard-tls
+  - hosts: [adguard.labzand.com]
+    secretName: labzand-wildcard-tls
