@@ -3,7 +3,12 @@ kind: Ingress
 metadata:
   name: argocd
   namespace: argocd
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+    traefik.ingress.kubernetes.io/router.middlewares: argocd-lan-only@kubernetescrd
 spec:
+  ingressClassName: traefik
   rules:
   - host: argocd.labzand.com
     http:

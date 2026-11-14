@@ -85,6 +85,10 @@ kind: Ingress
 metadata:
   name: adguard
   namespace: adguard
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+    traefik.ingress.kubernetes.io/router.middlewares: adguard-lan-only@kubernetescrd
 spec:
   rules:
   - host: adguard.labzand.com
