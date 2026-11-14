@@ -1,0 +1,11 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: external-sonarqube-labzand
+  namespace: external
+spec:
+  secretName: external-sonarqube-labzand-tls
+  dnsNames: ["sonarqube.labzand.com"]
+  issuerRef:
+    name: cloudflare-dns
+    kind: ClusterIssuer
