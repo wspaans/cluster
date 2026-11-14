@@ -1,0 +1,11 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: external-proxmox-labzand
+  namespace: external
+spec:
+  secretName: external-proxmox-labzand-tls
+  dnsNames: ["proxmox.labzand.com"]
+  issuerRef:
+    name: cloudflare-dns
+    kind: ClusterIssuer
