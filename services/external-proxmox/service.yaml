@@ -1,5 +1,11 @@
-# Service zonder selector: Kubernetes maakt zelf geen Endpoints aan.
-# Het Endpoints-object hieronder levert het externe adres (buiten het cluster).
+# Service zonder selector: Kubernetes maakt zelf geen endpoints aan.
+# Het Endpoints-object hieronder levert het externe adres (Proxmox, buiten het cluster).
+# De endpoints-controller mirrored dit automatisch naar een EndpointSlice.
+# (Een handmatige discovery.k8s.io/v1 EndpointSlice faalt op deze cluster met
+#  kubectl 1.31 tegen server 1.36: "unknown field spec" — daher v1 Endpoints.)
+# Let op: ArgoCD trackt Endpoints/EndpointSlice niet — apply deze file handmatig
+# als het endpoint ontbreekt:
+#   kubectl apply -f services/external-proxmox/service.yaml
 apiVersion: v1
 kind: Service
 metadata:
@@ -25,21 +31,3 @@ subsets:
       - name: https
         port: 8006
         protocol: TCP
----
-apiVersion: discovery.k8s.io/v1
-kind: EndpointSlice
-metadata:
-  name: proxmox-external
-  labels:
-    kubernetes.io/service-name: proxmox-external
-  namespace: external
-  addressType: IPv4
-ports:
-  - name: https
-    protocol: TCP
-    port: 8006
-endpoints:
-  - addresses:
-      - 192.168.2.64
-    conditions:
-      ready: true
