@@ -40,4 +40,6 @@ ports:
     port: 8006
 endpoints:
   - addresses:
-      - "192.168.2.64"
+      - 192.168.2.64
+    conditions:
+      ready: true
