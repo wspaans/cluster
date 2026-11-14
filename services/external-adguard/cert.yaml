@@ -1,0 +1,11 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: external-adguard-labzand
+  namespace: external
+spec:
+  secretName: external-adguard-labzand-tls
+  dnsNames: ["adguard1.labzand.com"]
+  issuerRef:
+    name: cloudflare-dns
+    kind: ClusterIssuer
