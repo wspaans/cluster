@@ -6,5 +6,8 @@ metadata:
 data:
   # Comma-separated list of domains to update
   # Format: subdomain.domain.tld,subdomain2.domain.tld
-  DOMAINS: "*.labzand.com"
+  # Alleen namen die écht publiek bereikbaar moeten zijn (via router -> cluster).
+  # Interne-only namen (argocd/auth/adguard.labzand.com) bewust NIET hier:
+  # die krijgen geen publiek A-record en resolven alleen intern via AdGuard.
+  DOMAINS: "ns.labzand.com"
   ZONE_ID: "6093605ad5a8db13e9c9d9faad240ca6"

@@ -1,6 +1,5 @@
-# Middlewares voor adguard.labzand.com (alleen intern):
-# - redirect-https: http (web) -> https
-# - lan-only: blokkeert verkeer van buiten het LAN op de websecure-router
+# Middleware voor adguard.labzand.com: http (web) -> https redirect.
+# (lan-only verwijderd: klipper-lb SNAT't al verkeer naar 10.42.0.1, zie argocd/middleware.yaml)
 apiVersion: traefik.io/v1alpha1
 kind: Middleware
 metadata:
@@ -10,14 +9,3 @@ spec:
   redirectScheme:
     scheme: https
     permanent: true
----
-apiVersion: traefik.io/v1alpha1
-kind: Middleware
-metadata:
-  name: lan-only
-  namespace: adguard
-spec:
-  ipAllowList:
-    sourceRange:
-      - 192.168.0.0/16
-      - 127.0.0.1/32
