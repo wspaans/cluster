@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://gitea.labzand.com/willemjan/cluster.git
     targetRevision: main
-    path: services/external-immich
+    path: services/external/external-immich
   destination:
     server: https://kubernetes.default.svc
     namespace: external

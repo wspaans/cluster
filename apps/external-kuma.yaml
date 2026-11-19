@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://gitea.labzand.com/willemjan/cluster.git
     targetRevision: main
-    path: services/external-kuma
+    path: services/external/external-kuma
   destination:
     server: https://kubernetes.default.svc
     namespace: external

@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://gitea.labzand.com/willemjan/cluster.git
     targetRevision: main
-    path: services/external-jenkins
+    path: services/external/external-jenkins
   destination:
     server: https://kubernetes.default.svc
     namespace: external

@@ -8,7 +8,7 @@ spec:
   source:
     repoURL: https://gitea.labzand.com/willemjan/cluster.git
     targetRevision: main
-    path: services/external-nextcloud
+    path: services/external/external-nextcloud
   destination:
     server: https://kubernetes.default.svc
     namespace: external
