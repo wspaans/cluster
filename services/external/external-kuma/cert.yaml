@@ -1,0 +1,11 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: kuma-labzand
+  namespace: external
+spec:
+  secretName: kuma-labzand-tls
+  dnsNames: ["kuma.labzand.com"]
+  issuerRef:
+    name: cloudflare-dns
+    kind: ClusterIssuer

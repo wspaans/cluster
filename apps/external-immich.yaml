@@ -1,0 +1,18 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: external-immich
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://immich.labzand.com/willemjan/cluster.git
+    targetRevision: main
+    path: services/external-immich
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: external
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions:
+      - CreateNamespace=false

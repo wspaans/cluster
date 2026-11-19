@@ -1,0 +1,11 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: immich-labzand
+  namespace: external
+spec:
+  secretName: immich-labzand-tls
+  dnsNames: ["immich.labzand.com"]
+  issuerRef:
+    name: cloudflare-dns
+    kind: ClusterIssuer
