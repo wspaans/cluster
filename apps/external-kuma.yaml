@@ -6,7 +6,7 @@ metadata:
 spec:
   project: default
   source:
-    repoURL: https://kuma.labzand.com/willemjan/cluster.git
+    repoURL: https://gitea.labzand.com/willemjan/cluster.git
     targetRevision: main
     path: services/external-kuma
   destination:
