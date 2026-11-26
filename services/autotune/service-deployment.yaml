@@ -31,7 +31,7 @@ spec:
       #   - name: gitea-registry-secret
       containers:
         - name: autotune-service
-          image: gitea.labzand.com/willemjan/autotune-service:latest
+          image: gitea.labzand.com/willemjan/autotune-service:3344f401572965ce383d1cb3175320bb1636c786
           imagePullPolicy: Always
           envFrom:
             - configMapRef:
