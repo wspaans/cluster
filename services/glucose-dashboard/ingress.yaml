@@ -1,0 +1,25 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: glucose-dashboard
+  namespace: glucose-dashboard
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: websecure
+    traefik.ingress.kubernetes.io/router.tls: "true"
+spec:
+  ingressClassName: traefik
+  rules:
+    - host: gluc-dash.labzand.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: glucose-dashboard
+                port:
+                  number: 8501
+  tls:
+    - hosts:
+        - gluc-dash.labzand.com
+      secretName: gluc-dash-labzand-tls

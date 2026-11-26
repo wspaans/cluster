@@ -1,0 +1,59 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: glucose-dashboard
+  namespace: glucose-dashboard
+spec:
+  replicas: 1
+  selector:
+    matchLabels: {app: glucose-dashboard}
+  template:
+    metadata:
+      labels: {app: glucose-dashboard}
+    spec:
+      # Uncomment als de Gitea container registry voor glucose-dashboard privé is:
+      # imagePullSecrets:
+      #   - name: gitea-registry-secret
+      containers:
+        - name: glucose-dashboard
+          image: gitea.labzand.com/willemjan/glucose-dashboard:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: glucose-dashboard-config
+            - secretRef:
+                name: glucose-dashboard-secret
+          ports:
+            - containerPort: 8501
+              name: http
+          readinessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /_stcore/health
+              port: 8501
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: glucose-dashboard
+  namespace: glucose-dashboard
+spec:
+  selector: {app: glucose-dashboard}
+  ports:
+    - port: 8501
+      targetPort: 8501
+      name: http

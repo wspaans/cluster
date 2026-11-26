@@ -1,0 +1,11 @@
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: gluc-dash-labzand
+  namespace: glucose-dashboard
+spec:
+  secretName: gluc-dash-labzand-tls
+  dnsNames: ["gluc-dash.labzand.com"]
+  issuerRef:
+    name: cloudflare-dns
+    kind: ClusterIssuer

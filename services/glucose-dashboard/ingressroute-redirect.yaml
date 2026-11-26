@@ -1,0 +1,16 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: gluc-dash-redirect
+  namespace: glucose-dashboard
+spec:
+  entryPoints:
+    - web
+  routes:
+    - match: Host(`gluc-dash.labzand.com`)
+      kind: Rule
+      middlewares:
+        - name: redirect-https
+      services:
+        - name: api@internal
+          kind: TraefikService

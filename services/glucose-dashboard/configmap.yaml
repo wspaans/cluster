@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: glucose-dashboard-config
+  namespace: glucose-dashboard
+data:
+  NIGHTSCOUT_URL: "https://ns.labzand.com"
+  # Optioneel: apparatuurinfo voor de kop van het PDF-rapport (leeg = "Onbekend ...")
+  REPORT_INSULIN_TYPE: "Lyumjev 100U"
+  REPORT_PUMP_TYPE: "Medtrum Touchcare Nano 200U"
+  REPORT_SENSOR_TYPE: "Dexcom One+"

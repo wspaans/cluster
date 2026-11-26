@@ -1,0 +1,10 @@
+# HTTP (entrypoint web) -> HTTPS redirect voor gluc-dash.labzand.com.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  namespace: glucose-dashboard
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true
