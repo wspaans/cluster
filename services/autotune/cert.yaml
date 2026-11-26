@@ -1,10 +1,10 @@
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: external-autotune-labzand
-  namespace: external
+  name: autotune-labzand
+  namespace: autotune
 spec:
-  secretName: external-autotune-labzand-tls
+  secretName: autotune-labzand-tls
   dnsNames: ["autotune.labzand.com"]
   issuerRef:
     name: cloudflare-dns

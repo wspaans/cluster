@@ -1,0 +1,10 @@
+# HTTP (entrypoint web) -> HTTPS redirect voor autotune.labzand.com.
+apiVersion: traefik.io/v1alpha1
+kind: Middleware
+metadata:
+  name: redirect-https
+  namespace: autotune
+spec:
+  redirectScheme:
+    scheme: https
+    permanent: true

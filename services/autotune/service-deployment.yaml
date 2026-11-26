@@ -1,0 +1,83 @@
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: autotune-data-pvc
+  namespace: autotune
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: autotune-service
+  namespace: autotune
+spec:
+  replicas: 1
+  # Recreate voorkomt dat twee pods tegelijk de SQLite-database (/data/autotune.db) openen
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels: {app: autotune-service}
+  template:
+    metadata:
+      labels: {app: autotune-service}
+    spec:
+      # Uncomment als de Gitea container registry privé is:
+      # imagePullSecrets:
+      #   - name: gitea-registry-secret
+      containers:
+        - name: autotune-service
+          image: gitea.labzand.com/willemjan/autotune-service:latest
+          imagePullPolicy: Always
+          envFrom:
+            - configMapRef:
+                name: autotune-service-config
+            - secretRef:
+                name: autotune-service-secret
+          ports:
+            - containerPort: 8080
+              name: http
+          volumeMounts:
+            - name: autotune-data
+              mountPath: /data
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 20
+            periodSeconds: 30
+          resources:
+            requests:
+              memory: "256Mi"
+              cpu: "100m"
+            limits:
+              memory: "1Gi"
+              cpu: "1000m"
+      volumes:
+        - name: autotune-data
+          persistentVolumeClaim:
+            claimName: autotune-data-pvc
+---
+# Alleen intern binnen het cluster bereikbaar (geen Ingress):
+# autotune-app praat via http://autotune-service:8080 met deze service.
+apiVersion: v1
+kind: Service
+metadata:
+  name: autotune-service
+  namespace: autotune
+spec:
+  selector: {app: autotune-service}
+  ports:
+    - port: 8080
+      targetPort: 8080
+      name: http

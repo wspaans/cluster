@@ -1,18 +1,18 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: external-autotune
+  name: autotune
   namespace: argocd
 spec:
   project: default
   source:
     repoURL: https://gitea.labzand.com/willemjan/cluster.git
     targetRevision: main
-    path: services/external/external-autotune
+    path: services/autotune
   destination:
     server: https://kubernetes.default.svc
-    namespace: external
+    namespace: autotune
   syncPolicy:
     automated: {prune: true, selfHeal: true}
     syncOptions:
-      - CreateNamespace=false
+      - CreateNamespace=true

@@ -1,0 +1,23 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: autotune-service-config
+  namespace: autotune
+data:
+  TZ: "Europe/Amsterdam"
+  NS_HOST: "https://ns.labzand.com"
+  PORT: "8080"
+  DB_PATH: "/data/autotune.db"
+  JOBS_DIR: "/data/jobs"
+  NIGHTLY_AUTOTUNE_DAYS: "7"
+  # Zet op "true" zodra autotune-service op LXC 102 is gestopt (voorkomt dubbele 04:00-run)
+  NIGHTLY_ENABLED: "true"
+  LOG_LEVEL: "info"
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: autotune-app-config
+  namespace: autotune
+data:
+  AUTOTUNE_SERVICE_URL: "http://autotune-service:8080"
