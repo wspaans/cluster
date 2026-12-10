@@ -77,6 +77,18 @@ spec:
                 key: AUTHENTIK_REDIS__HOST
           - name: AUTHENTIK_ERROR_REPORTING__ENABLED
             value: "false"
+          - name: AUTHENTIK_EMAIL__HOST
+            value: "192.168.2.58"
+          - name: AUTHENTIK_EMAIL__PORT
+            value: "25"
+          - name: AUTHENTIK_EMAIL__USE_TLS
+            value: "false"
+          - name: AUTHENTIK_EMAIL__USE_SSL
+            value: "false"
+          - name: AUTHENTIK_EMAIL__TIMEOUT
+            value: "10"
+          - name: AUTHENTIK_EMAIL__FROM
+            value: "auth@labzand.com"
         ports:
         - containerPort: 9000
           name: http
