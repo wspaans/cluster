@@ -31609,6 +31609,8 @@ metadata:
   name: argocd-cm
 ---
 apiVersion: v1
+data:
+  server.insecure: "true"
 kind: ConfigMap
 metadata:
   labels:
