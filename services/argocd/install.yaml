@@ -31497,6 +31497,17 @@ subjects:
 ---
 apiVersion: v1
 data:
+  oidc.config: |
+    name: Authentik
+    issuer: https://auth.labzand.com/application/o/argocd/
+    clientID: fbWxKdWXn6uf6ln5U8bwTnRwYjo2OzTfoxX6UvX2
+    clientSecret: $argocd-authentik-oicd:clientSecret
+    requestedScopes:
+      - openid
+      - profile
+      - email
+    logoutURL: https://auth.labzand.com/application/o/argocd/end-session/
+  url: https://argocd.labzand.com
   resource.customizations.ignoreResourceUpdates.ConfigMap: |
     jqPathExpressions:
       # Ignore the cluster-autoscaler status
@@ -31623,6 +31634,12 @@ metadata:
   name: argocd-notifications-cm
 ---
 apiVersion: v1
+data:
+  policy.csv: |
+    g, homelab-admins, role:admin
+    g, authentik Admins, role:admin
+  policy.default: ''
+  scopes: '[groups]'
 kind: ConfigMap
 metadata:
   labels:
