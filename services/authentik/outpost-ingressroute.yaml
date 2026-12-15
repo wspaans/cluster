@@ -1,0 +1,28 @@
+# Routes /outpost.goauthentik.io/* for all ForwardAuth (single application)
+# hosts directly to authentik-server:9000 without triggering ForwardAuth.
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: authentik-outpost
+  namespace: authentik
+spec:
+  entryPoints:
+    - websecure
+  tls:
+    secretName: labzand-wildcard-tls
+  routes:
+    - match: >-
+        (Host(`adguard.labzand.com`) ||
+        Host(`adguard1.labzand.com`) ||
+        Host(`kuma.labzand.com`) ||
+        Host(`omada.labzand.com`) ||
+        Host(`beszel.labzand.com`) ||
+        Host(`firefly.labzand.com`) ||
+        Host(`autotune.labzand.com`) ||
+        Host(`gluc-dash.labzand.com`)) &&
+        PathPrefix(`/outpost.goauthentik.io`)
+      kind: Rule
+      priority: 150
+      services:
+        - name: authentik-server
+          port: 9000
