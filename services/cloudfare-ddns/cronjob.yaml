@@ -4,6 +4,8 @@ metadata:
   name: cloudflare-ddns
   namespace: cloudflare-ddns
 spec:
+  # Suspended: all public domains now route via Cloudflare Tunnel (CNAMEs)
+  suspend: true
   # Run every hour at the top of the hour
   schedule: "0 * * * *"
   successfulJobsHistoryLimit: 3
