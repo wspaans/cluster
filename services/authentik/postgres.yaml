@@ -26,7 +26,7 @@ spec:
     spec:
       containers:
       - name: postgresql
-        image: postgres:16-alpine
+        image: postgres:16.16-alpine
         env: 
         - name: POSTGRES_PASSWORD
           valueFrom:

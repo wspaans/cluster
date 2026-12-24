@@ -6,6 +6,10 @@
   },
   "packageRules": [
     {
+      "matchPackagePatterns": ["^gitea\\.labzand\\.com/willemjan/"],
+      "enabled": false
+    },
+    {
       "matchPackagePatterns": [
         "authentik",
         "argocd",
@@ -17,10 +21,17 @@
       "labels": ["manual-approval", "cluster-infra"]
     },
     {
+      "matchPackagePatterns": ["(^|/)postgres$"],
+      "matchUpdateTypes": ["major"],
+      "enabled": false
+    },
+    {
       "matchPackagePatterns": [
         "cloudflared",
         "adguardhome",
-        "renovate"
+        "renovate",
+        "busybox",
+        "curlimages/curl"
       ],
       "matchUpdateTypes": ["minor", "patch"],
       "automerge": false,

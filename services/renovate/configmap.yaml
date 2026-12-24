@@ -7,7 +7,7 @@ data:
   RENOVATE_PLATFORM: "gitea"
   RENOVATE_ENDPOINT: "https://gitea.labzand.com"
   RENOVATE_AUTODISCOVER: "true"
-  RENOVATE_AUTODISCOVER_FILTER: "willemjan/stacks,willemjan/cluster"
+  RENOVATE_AUTODISCOVER_FILTER: "willemjan/stacks,willemjan/cluster,willemjan/glucose-dashboard,willemjan/glucose-profile-tuning"
   RENOVATE_GIT_AUTHOR: "Renovate Bot <renovate@labzand.com>"
   RENOVATE_CACHE_DIR: "/tmp/renovate"
   LOG_LEVEL: "info"

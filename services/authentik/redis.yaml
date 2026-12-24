@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
       - name: redis
-        image: redis:alpine
+        image: redis:7.4.12-alpine
         ports:
         - containerPort: 6379
           name: redis

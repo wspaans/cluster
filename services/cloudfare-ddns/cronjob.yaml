@@ -21,7 +21,7 @@ spec:
           restartPolicy: OnFailure
           containers:
           - name: cloudflare-ddns
-            image: curlimages/curl:latest
+            image: curlimages/curl:8.24.0
             command:
             - /bin/sh
             - /scripts/update-dns.sh

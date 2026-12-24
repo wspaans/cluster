@@ -25,7 +25,7 @@ spec:
     spec:
       initContainers:
       - name: wait-for-db
-        image: busybox:latest   # pin de tag! (Renovate houdt ze bij)
+        image: busybox:1.37.0
         command: 
         - sh
         - -c
