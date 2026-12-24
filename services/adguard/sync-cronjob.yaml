@@ -1,0 +1,48 @@
+# Syncs primary in-cluster AdGuard Home (origin) -> Proxmox fallback adguard1 (replica)
+# every 30 minutes directly over internal HTTP (no Traefik/Authentik in between).
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: adguardhome-sync
+  namespace: adguard
+spec:
+  schedule: "*/30 * * * *"
+  timeZone: "Europe/Amsterdam"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 180
+      template:
+        metadata:
+          labels:
+            app: adguardhome-sync
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: adguardhome-sync
+              image: ghcr.io/bakito/adguardhome-sync:v0.10.3
+              env:
+                - name: ORIGIN_URL
+                  value: "http://adguard-service.adguard.svc.cluster.local:80"
+                - name: REPLICA_URL
+                  value: "http://192.168.2.53:80"
+                - name: CRON
+                  value: ""
+                - name: API_PORT
+                  value: "0"
+                - name: RUN_ON_START
+                  value: "true"
+                - name: FEATURES_DHCP_SERVERCONFIG
+                  value: "false"
+                - name: FEATURES_DHCP_STATICLEASES
+                  value: "false"
+              resources:
+                requests:
+                  memory: "32Mi"
+                  cpu: "25m"
+                limits:
+                  memory: "128Mi"
+                  cpu: "200m"

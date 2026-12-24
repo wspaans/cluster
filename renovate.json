@@ -29,6 +29,7 @@
       "matchPackagePatterns": [
         "cloudflared",
         "adguardhome",
+        "adguardhome-sync",
         "renovate",
         "busybox",
         "curlimages/curl"
