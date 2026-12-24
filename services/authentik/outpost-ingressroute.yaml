@@ -15,8 +15,6 @@ spec:
         (Host(`adguard.labzand.com`) ||
         Host(`adguard1.labzand.com`) ||
         Host(`kuma.labzand.com`) ||
-        Host(`omada.labzand.com`) ||
-        Host(`beszel.labzand.com`) ||
         Host(`firefly.labzand.com`) ||
         Host(`autotune.labzand.com`) ||
         Host(`gluc-dash.labzand.com`)) &&

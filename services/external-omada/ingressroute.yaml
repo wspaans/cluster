@@ -22,8 +22,6 @@ spec:
   routes:
     - match: Host(`omada.labzand.com`)
       kind: Rule
-      middlewares:
-        - name: authentik-forwardauth
       services:
         - name: omada-external
           port: 8043
