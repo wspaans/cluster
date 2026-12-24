@@ -15,7 +15,7 @@ spec:
         - name: gitea-registry-secret
       containers:
         - name: glucose-dashboard
-          image: gitea.labzand.com/willemjan/glucose-dashboard:25fde59e86f01a54dcb8d0fbfd3d4d7a9fb46cd0
+          image: gitea.labzand.com/willemjan/glucose-dashboard:69ca03f0e6cd2daaefcc3dce76aca5b00fb10f0f
           imagePullPolicy: Always
           envFrom:
             - configMapRef:
