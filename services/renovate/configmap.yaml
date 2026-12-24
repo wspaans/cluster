@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: renovate-config
+  namespace: renovate
+data:
+  RENOVATE_PLATFORM: "gitea"
+  RENOVATE_ENDPOINT: "https://gitea.labzand.com"
+  RENOVATE_AUTODISCOVER: "true"
+  RENOVATE_AUTODISCOVER_FILTER: "willemjan/stacks,willemjan/cluster"
+  RENOVATE_GIT_AUTHOR: "Renovate Bot <renovate@labzand.com>"
+  RENOVATE_CACHE_DIR: "/tmp/renovate"
+  LOG_LEVEL: "info"
