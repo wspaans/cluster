@@ -13,7 +13,7 @@ spec:
     spec:
       containers:
       - name: authentik
-        image: ghcr.io/goauthentik/server:2026.11.1
+        image: ghcr.io/goauthentik/server:2026.5.10
         args: ["worker"]
         env:
         - name: AUTHENTIK_SECRET_KEY
