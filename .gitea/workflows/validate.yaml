@@ -1,0 +1,33 @@
+name: Validate Manifests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  yaml-validate:
+    name: Validate YAML syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Check YAML syntax of all cluster manifests
+        run: |
+          python3 -c "import yaml" 2>/dev/null || { SUDO=$(command -v sudo || true); $SUDO apt-get update -qq && $SUDO apt-get install -y -qq python3-yaml; }
+          python3 -c '
+          import pathlib, sys, yaml
+          errors = 0
+          for root in ("apps", "bootstrap", "services", "infrastructure"):
+              for path in sorted(pathlib.Path(root).rglob("*.y*ml")):
+                  try:
+                      with path.open("r", encoding="utf-8") as fh:
+                          list(yaml.safe_load_all(fh))
+                  except Exception as exc:
+                      print(f"INVALID YAML: {path}: {exc}")
+                      errors += 1
+          if errors:
+              sys.exit(1)
+          print("All cluster YAML manifests are valid.")
+          '
