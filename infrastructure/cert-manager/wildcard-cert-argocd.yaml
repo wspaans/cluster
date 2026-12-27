@@ -6,7 +6,7 @@
 # spec:
 #   acme:
 #     server: https://acme-v02.api.letsencrypt.org/directory
-#     email: wulsspaans@gmail.com
+#     email: certs@labzand.com
 #     privateKeySecretRef:
 #       name: duckdns-account-key        # account-key wordt hierin opgeslagen
 #     solvers:
