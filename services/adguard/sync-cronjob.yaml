@@ -23,7 +23,7 @@ spec:
           restartPolicy: Never
           containers:
             - name: adguardhome-sync
-              image: ghcr.io/bakito/adguardhome-sync:v0.10.3
+              image: ghcr.io/bakito/adguardhome-sync:v0.10.4
               env:
                 - name: ORIGIN_URL
                   value: "http://adguard-service.adguard.svc.cluster.local:80"
