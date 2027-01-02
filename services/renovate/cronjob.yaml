@@ -21,7 +21,7 @@ spec:
           restartPolicy: Never
           containers:
             - name: renovate
-              image: renovate/renovate:45.61.0
+              image: renovate/renovate:45.61.2
               envFrom:
                 - configMapRef:
                     name: renovate-config
